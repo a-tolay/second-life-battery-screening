@@ -1,0 +1,15 @@
+veri_kaynagi: GERCEK: ozellikler.csv
+hucre_sayisi: 124
+tekrar: 50
+noktasal_model: auto
+tohum: 42
+secilen_modeller: {'GaussSureci': np.int64(30), 'ElastikAg': np.int64(20)}
+negatif_kontrol_R2: -0.054
+test_hucresi: 31
+talepler: {'Sebeke': 8, 'Ev_depolama': 12}
+mondrian_uyarisi: Kalibrasyonda 15'ten az hücreli gruplar: {'batch3': 13, 'batch2': 10, 'batch1': 8} -> bu gruplarda Mondrian küresel kuantile düşer (Mondrian ≈ Split). Raporda belirtin.
+python: 3.12.16
+numpy: 2.5.4
+pandas: 3.0.6
+scikit-learn: 1.9.1
+cozucu: Gurobi (14, 0, 0)

@@ -1,0 +1,25 @@
+politika,referans,metrik,ort_fark,GA95
+b) MILP beklenen maliyet,a) Noktasal kural,gerceklesen_kar,167.4,85.539
+b) MILP beklenen maliyet,a) Noktasal kural,yanlis_kabul_orani,-0.061,0.018
+b) MILP beklenen maliyet,a) Noktasal kural,yanlis_kabul,-1.12,0.313
+c) b + alt-sinir + risk butcesi,a) Noktasal kural,gerceklesen_kar,121.18,88.221
+c) b + alt-sinir + risk butcesi,a) Noktasal kural,yanlis_kabul_orani,-0.079,0.018
+c) b + alt-sinir + risk butcesi,a) Noktasal kural,yanlis_kabul,-1.44,0.31
+c1) b + alt-sinir kurali,a) Noktasal kural,gerceklesen_kar,121.18,88.221
+c1) b + alt-sinir kurali,a) Noktasal kural,yanlis_kabul_orani,-0.079,0.018
+c1) b + alt-sinir kurali,a) Noktasal kural,yanlis_kabul,-1.44,0.31
+c2) b + risk butcesi,a) Noktasal kural,gerceklesen_kar,124.62,86.943
+c2) b + risk butcesi,a) Noktasal kural,yanlis_kabul_orani,-0.068,0.018
+c2) b + risk butcesi,a) Noktasal kural,yanlis_kabul,-1.26,0.313
+a) Noktasal kural,b) MILP beklenen maliyet,gerceklesen_kar,-167.4,85.539
+a) Noktasal kural,b) MILP beklenen maliyet,yanlis_kabul_orani,0.061,0.018
+a) Noktasal kural,b) MILP beklenen maliyet,yanlis_kabul,1.12,0.313
+c) b + alt-sinir + risk butcesi,b) MILP beklenen maliyet,gerceklesen_kar,-46.22,51.126
+c) b + alt-sinir + risk butcesi,b) MILP beklenen maliyet,yanlis_kabul_orani,-0.018,0.01
+c) b + alt-sinir + risk butcesi,b) MILP beklenen maliyet,yanlis_kabul,-0.32,0.167
+c1) b + alt-sinir kurali,b) MILP beklenen maliyet,gerceklesen_kar,-46.22,51.126
+c1) b + alt-sinir kurali,b) MILP beklenen maliyet,yanlis_kabul_orani,-0.018,0.01
+c1) b + alt-sinir kurali,b) MILP beklenen maliyet,yanlis_kabul,-0.32,0.167
+c2) b + risk butcesi,b) MILP beklenen maliyet,gerceklesen_kar,-42.78,41.572
+c2) b + risk butcesi,b) MILP beklenen maliyet,yanlis_kabul_orani,-0.007,0.008
+c2) b + risk butcesi,b) MILP beklenen maliyet,yanlis_kabul,-0.14,0.129

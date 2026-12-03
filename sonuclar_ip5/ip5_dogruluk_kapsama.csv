@@ -1,0 +1,3 @@
+kume,MAE_ort,MAE_GA95,MAPE_%_ort,MAPE_%_GA95,kapsama_Split_ort,kapsama_Split_GA95,kapsama_Normalize_ort,kapsama_Normalize_GA95,kapsama_CQR_ort,kapsama_CQR_GA95,alt_sinir_kapsama_ort,alt_sinir_kapsama_GA95
+dis_test (batch3),210.44,18.839,18.826,1.73,0.54,0.077,0.698,0.075,0.8,0.031,0.957,0.032
+ic_test (aynı dağılım),96.678,10.987,14.21,1.486,0.906,0.023,0.909,0.028,0.897,0.029,0.915,0.024

@@ -1,0 +1,5 @@
+kume,politika,ort_tahmin_risk,gozlenen_risk
+dis_test (batch3),risk_kalibrasyonu_Ev_depolama,0.153,0.025
+dis_test (batch3),risk_kalibrasyonu_Sebeke,0.8,0.525
+ic_test (aynı dağılım),risk_kalibrasyonu_Ev_depolama,0.507,0.53
+ic_test (aynı dağılım),risk_kalibrasyonu_Sebeke,0.896,0.875

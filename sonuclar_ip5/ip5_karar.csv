@@ -1,0 +1,5 @@
+kume,politika,kabul,yanlis_kabul,yanlis_ret,yanlis_kabul_orani,gerceklesen_kar
+dis_test (batch3),b) MILP beklenen maliyet,19.8,0.1,19.24,0.004,1636.0
+dis_test (batch3),c) b + alt-sinir + risk butcesi,16.72,0.1,22.32,0.004,1461.18
+ic_test (aynı dağılım),b) MILP beklenen maliyet,6.58,0.12,3.3,0.016,666.82
+ic_test (aynı dağılım),c) b + alt-sinir + risk butcesi,5.94,0.04,3.92,0.005,664.12
