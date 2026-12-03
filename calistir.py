@@ -59,6 +59,27 @@ def olcekli_senaryo(n_test, n_ref=100):
     return sen
 
 
+
+def tahmin_gercek_ciz(d, baslik, yol):
+    """Tahmin–gerçek grafiği (log–log). Eksenlerde yalnızca okunaklı sabit değerler gösterilir;
+    varsayılan log biçimlendirici ara değerleri (ör. 3×10²) üst üste bindirdiği için kapatılır."""
+    from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter
+    fig, ax = plt.subplots(figsize=(5.2, 4.8))
+    for gr in np.unique(d.grup):
+        s = d[d.grup == gr]
+        ax.scatter(s.y, s.tahmin, s=14, alpha=0.7, label=gr)
+    lim = [min(d.y.min(), d.tahmin.min()) * 0.9, max(d.y.max(), d.tahmin.max()) * 1.1]
+    ax.plot(lim, lim, "k--", lw=1)
+    ax.set(xscale="log", yscale="log", xlim=lim, ylim=lim, xlabel="Gerçek çevrim ömrü", ylabel="Tahmin (CV dışı)",
+           title=baslik)
+    ticks = [t for t in (100, 200, 300, 500, 1000, 2000, 3000, 5000) if lim[0] <= t <= lim[1]]
+    for eksen in (ax.xaxis, ax.yaxis):
+        eksen.set_major_locator(FixedLocator(ticks))
+        eksen.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0f}"))
+        eksen.set_minor_formatter(NullFormatter())
+    ax.legend(fontsize=8); ax.grid(alpha=0.3, which="both"); fig.tight_layout(); fig.savefig(yol, dpi=150)
+    plt.close(fig)
+
 def main(csv=None, tekrar=20, model="auto", n_sentetik=400, out=OUT):
     os.makedirs(out, exist_ok=True)
     df = csv_oku(csv) if csv else sentetik_veri(n_hucre=n_sentetik)
@@ -85,16 +106,7 @@ def main(csv=None, tekrar=20, model="auto", n_sentetik=400, out=OUT):
     imp = oznitelik_onemi(df, en_iyi_s1)
     imp.to_csv(f"{out}/s1_oznitelik_onemi.csv", index=False)
 
-    d = oof[oof.model == en_iyi_s1]
-    fig, ax = plt.subplots(figsize=(5.2, 4.8))
-    for gr in np.unique(d.grup):
-        s = d[d.grup == gr]
-        ax.scatter(s.y, s.tahmin, s=14, alpha=0.7, label=gr)
-    lim = [min(d.y.min(), d.tahmin.min()) * 0.9, max(d.y.max(), d.tahmin.max()) * 1.1]
-    ax.plot(lim, lim, "k--", lw=1)
-    ax.set(xscale="log", yscale="log", xlabel="Gerçek çevrim ömrü", ylabel="Tahmin (CV dışı)",
-           title=f"Tahmin–gerçek: {en_iyi_s1}{SUF}")
-    ax.legend(fontsize=8); ax.grid(alpha=0.3); fig.tight_layout(); fig.savefig(f"{out}/tahmin_gercek.png", dpi=150)
+    tahmin_gercek_ciz(oof[oof.model == en_iyi_s1], f"Tahmin–gerçek: {en_iyi_s1}{SUF}", f"{out}/tahmin_gercek.png")
     fig, ax = plt.subplots(figsize=(6, 3.8))
     im_ = imp.iloc[::-1]
     ax.barh(im_.oznitelik, im_.mae_artisi, xerr=im_["std"], color="C0")
